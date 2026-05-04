@@ -1,467 +1,810 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Happy 30th, Riri</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@1,400;1,700&family=Syne:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet" />
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --cream: #FDF6E3;
-    --orange: #E8824A;
-    --purple: #6B4F8E;
-    --teal: #4A8B8C;
-    --yellow: #F2C94C;
-    --dark: #2C2420;
-    --muted: #7A6A5A;
-    --dot-orange: #E8824A;
-    --dot-purple: #6B4F8E;
-    --dot-teal: #4A8B8C;
-    --dot-yellow: #F2C94C;
-    --dot-blue: #4A7BA8;
-    --dot-green: #5A8A5A;
-  }
-  html, body {
-    min-height: 100%;
-    background: var(--cream);
-    color: var(--dark);
-    font-family: 'Syne', sans-serif;
-    overflow-x: hidden;
-  }
-  body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    position: relative;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 30th, Riri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@1,400;1,700&family=Syne:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 3;
-  }
+    :root {
+      --cream: #FDF6E3;
+      --orange: #E8824A;
+      --purple: #6B4F8E;
+      --teal: #4A8B8C;
+      --yellow: #F2C94C;
+      --dark: #2C2420;
+      --muted: #7A6A5A;
+      --dot-orange: #E8824A;
+      --dot-purple: #6B4F8E;
+      --dot-teal: #4A8B8C;
+      --dot-yellow: #F2C94C;
+      --dot-blue: #4A7BA8;
+      --dot-green: #5A8A5A;
+    }
 
-  /* ── HERO ── */
-  .hero {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 3.5rem 2rem 2rem;
-    text-align: center;
-    min-height: 100vh;
-  }
+    html,
+    body {
+      min-height: 100%;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
 
-  /* Central Perk-ish top label */
-  .central-perk {
-    font-family: 'Caveat', cursive;
-    font-size: 1.1rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.1s;
-  }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
 
-  /* FRIENDS logo style title */
-  .friends-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    margin-bottom: 0.3rem;
-    opacity: 0;
-    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) forwards 0.3s;
-  }
-  .friends-logo .dot { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 900; line-height: 1; }
-  .friends-logo .letter {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.5rem, 7vw, 4.5rem);
-    font-weight: 700;
-    line-height: 1;
-  }
-  .f  { color: var(--dot-orange); } .fd { color: var(--dot-orange); }
-  .r  { color: var(--dot-purple); } .rd { color: var(--dot-purple); }
-  .i  { color: var(--dot-teal);   } .id { color: var(--dot-teal);   }
-  .e  { color: var(--dot-yellow); } .ed { color: var(--dot-yellow); }
-  .n  { color: var(--dot-blue);   } .nd { color: var(--dot-blue);   }
-  .ds { color: var(--dot-green);  } .dsd{ color: var(--dot-green);  }
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
 
-  .quotes-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.2rem;
-    max-width: 600px;
-    width: 100%;
-    margin-bottom: 2.8rem;
-  }
-  @media (max-width: 520px) {
-    .quotes-grid { grid-template-columns: 1fr; }
-  }
-  .quote-box {
-    background: #FFF0E8;
-    border: 2px solid var(--dark);
-    border-radius: 16px;
-    padding: 1.4rem 1.5rem 1.2rem;
-    position: relative;
-    text-align: left;
-  }
-  .q-joey { box-shadow: 4px 4px 0px var(--dot-orange); }
-  .q-rachel { box-shadow: 4px 4px 0px var(--dot-purple); }
-  .quote-who {
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-  }
-  .q-joey .quote-who { color: var(--dot-orange); }
-  .q-rachel .quote-who { color: var(--dot-purple); }
-  .quote-text {
-    font-family: 'Caveat', cursive;
-    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-    font-weight: 600;
-    color: var(--dark);
-    line-height: 1.45;
-  }
-  .tagline {
-    font-family: 'Caveat', cursive;
-    font-size: clamp(0.9rem, 2.5vw, 1.15rem);
-    color: var(--muted);
-    margin-bottom: 2.8rem;
-    opacity: 0;
-    animation: fadeUp 0.9s ease forwards 0.55s;
-  }
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 2rem 2rem;
+      text-align: center;
+      min-height: 100vh;
+    }
 
-  /* Joey quote box */
-  .quote-box {
-    background: #FFF0E8;
-    border: 2px solid var(--dark);
-    border-radius: 18px;
-    padding: 1.8rem 2.2rem;
-    max-width: 520px;
-    width: 100%;
-    position: relative;
-    margin-bottom: 2.5rem;
-    box-shadow: 5px 5px 0px var(--orange);
-    opacity: 0;
-    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) forwards 0.7s;
-  }
-  .quote-box::before {
-    content: '"';
-    font-family: 'Playfair Display', serif;
-    font-size: 5rem;
-    color: var(--orange);
-    position: absolute;
-    top: -1.5rem;
-    left: 1.2rem;
-    line-height: 1;
-  }
-  .quote-text {
-    font-family: 'Caveat', cursive;
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    font-weight: 600;
-    color: var(--dark);
-    line-height: 1.4;
-    margin-bottom: 0.8rem;
-  }
-  .quote-attr {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--orange);
-  }
+    /* Central Perk-ish top label */
+    .central-perk {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.1s;
+    }
 
-  /* name row */
-  .birthday-row {
-    opacity: 0;
-    animation: fadeUp 1s ease forwards 0.95s;
-  }
-  .birthday-for {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.4rem;
-  }
-  .birthday-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 10vw, 6.5rem);
-    font-style: italic;
-    font-weight: 700;
-    color: var(--dark);
-    line-height: 1;
-  }
+    /* FRIENDS logo style title */
+    .friends-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
+    }
 
-  .scroll-hint {
-    margin-top: 3rem;
-    font-family: 'Caveat', cursive;
-    font-size: 0.95rem;
-    color: var(--muted);
-    opacity: 0;
-    animation: fadeUp 1s ease forwards 1.3s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.3rem;
-  }
-  .scroll-arrow {
-    font-size: 1.2rem;
-    animation: bounce 1.6s ease-in-out infinite;
-  }
+    .friends-logo .dot {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1;
+    }
 
-  /* ── MESSAGE SECTION ── */
-  .message-section {
-    position: relative;
-    z-index: 2;
-    background: #FFF0E8;
-    border-top: 2px solid var(--dark);
-    padding: 3.5rem 2.5rem 4rem;
-    max-width: 800px;
-    margin: 0 auto;
-    width: 100%;
-  }
+    .friends-logo .letter {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1;
+    }
 
-  .section-tag {
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--purple);
-    margin-bottom: 1rem;
-  }
-  .section-title {
-    font-family: 'Caveat', cursive;
-    font-size: clamp(1.8rem, 5vw, 2.5rem);
-    font-weight: 700;
-    color: var(--dark);
-    margin-bottom: 2rem;
-    line-height: 1.2;
-  }
+    .f {
+      color: var(--dot-orange);
+    }
 
-  .message-body {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.1rem, 2vw, 1.28rem);
-    font-weight: 300;
-    line-height: 2;
-    color: #555;
-  }
-  .message-body em { font-style: italic; color: var(--dark); }
-  .message-body .accent { color: var(--orange); font-style: italic; }
-  .message-body .purple { color: var(--purple); font-style: italic; }
+    .fd {
+      color: var(--dot-orange);
+    }
 
-  /* coloured rule */
-  .color-rule {
-    display: flex;
-    height: 4px;
-    width: 100%;
-    margin: 2.5rem 0;
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .color-rule span { flex: 1; }
-  .color-rule .c1 { background: var(--dot-orange); }
-  .color-rule .c2 { background: var(--dot-purple); }
-  .color-rule .c3 { background: var(--dot-teal); }
-  .color-rule .c4 { background: var(--dot-yellow); }
-  .color-rule .c5 { background: var(--dot-blue); }
-  .color-rule .c6 { background: var(--dot-green); }
+    .r {
+      color: var(--dot-purple);
+    }
 
-  /* footer */
-  .footer {
-    position: relative;
-    z-index: 2;
-    border-top: 2px solid var(--dark);
-    background: var(--cream);
-    padding: 1.8rem 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 800px;
-    margin: 0 auto;
-    width: 100%;
-  }
-  .signature {
-    font-family: 'Caveat', cursive;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--dark);
-  }
-  .heart { font-size: 1.4rem; color: var(--orange); }
+    .rd {
+      color: var(--dot-purple);
+    }
 
-  /* scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
-  }
-  .reveal.visible { opacity: 1; transform: none; }
-  .reveal-delay-1 { transition-delay: 0.12s; }
-  .reveal-delay-2 { transition-delay: 0.26s; }
-  .reveal-delay-3 { transition-delay: 0.4s; }
+    .i {
+      color: var(--dot-teal);
+    }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(6px); }
-  }
-</style>
+    .id {
+      color: var(--dot-teal);
+    }
+
+    .e {
+      color: var(--dot-yellow);
+    }
+
+    .ed {
+      color: var(--dot-yellow);
+    }
+
+    .n {
+      color: var(--dot-blue);
+    }
+
+    .nd {
+      color: var(--dot-blue);
+    }
+
+    .ds {
+      color: var(--dot-green);
+    }
+
+    .dsd {
+      color: var(--dot-green);
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 2.8rem;
+    }
+
+    @media (max-width: 520px) {
+      .quotes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote-box {
+      background: #FFF0E8;
+      border: 2px solid var(--dark);
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem 1.2rem;
+      position: relative;
+      text-align: left;
+    }
+
+    .q-joey {
+      box-shadow: 4px 4px 0px var(--dot-orange);
+    }
+
+    .q-rachel {
+      box-shadow: 4px 4px 0px var(--dot-purple);
+    }
+
+    .quote-who {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .q-joey .quote-who {
+      color: var(--dot-orange);
+    }
+
+    .q-rachel .quote-who {
+      color: var(--dot-purple);
+    }
+
+    .quote-text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.45;
+    }
+
+    .tagline {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+      color: var(--muted);
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.55s;
+    }
+
+    /* Joey quote box */
+    .quote-box {
+      background: #FFF0E8;
+      border: 2px solid var(--dark);
+      border-radius: 18px;
+      padding: 1.8rem 2.2rem;
+      max-width: 520px;
+      width: 100%;
+      position: relative;
+      margin-bottom: 2.5rem;
+      box-shadow: 5px 5px 0px var(--orange);
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.7s;
+    }
+
+    .quote-box::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--orange);
+      position: absolute;
+      top: -1.5rem;
+      left: 1.2rem;
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.4;
+      margin-bottom: 0.8rem;
+    }
+
+    .quote-attr {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    /* name row */
+    .birthday-row {
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.95s;
+    }
+
+    .birthday-for {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .birthday-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .scroll-hint {
+      margin-top: 3rem;
+      font-family: 'Caveat', cursive;
+      font-size: 0.95rem;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .scroll-arrow {
+      font-size: 1.2rem;
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+
+    /* ── MESSAGE SECTION ── */
+    .message-section {
+      position: relative;
+      z-index: 2;
+      background: #FFF0E8;
+      border-top: 2px solid var(--dark);
+      padding: 3.5rem 2.5rem 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .message-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.28rem);
+      font-weight: 300;
+      line-height: 2;
+      color: #555;
+    }
+
+    .message-body em {
+      font-style: italic;
+      color: var(--dark);
+    }
+
+    .message-body .accent {
+      color: var(--orange);
+      font-style: italic;
+    }
+
+    .message-body .purple {
+      color: var(--purple);
+      font-style: italic;
+    }
+
+    /* coloured rule */
+    .color-rule {
+      display: flex;
+      height: 4px;
+      width: 100%;
+      margin: 2.5rem 0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .color-rule span {
+      flex: 1;
+    }
+
+    .color-rule .c1 {
+      background: var(--dot-orange);
+    }
+
+    .color-rule .c2 {
+      background: var(--dot-purple);
+    }
+
+    .color-rule .c3 {
+      background: var(--dot-teal);
+    }
+
+    .color-rule .c4 {
+      background: var(--dot-yellow);
+    }
+
+    .color-rule .c5 {
+      background: var(--dot-blue);
+    }
+
+    .color-rule .c6 {
+      background: var(--dot-green);
+    }
+
+    /* footer */
+    .footer {
+      position: relative;
+      z-index: 2;
+      border-top: 2px solid var(--dark);
+      background: var(--cream);
+      padding: 1.8rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .heart {
+      font-size: 1.4rem;
+      color: var(--orange);
+    }
+
+
+    /* ── ENVELOPE ── */
+    .envelope-wrap {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .envelope {
+      background: #FFFDF7;
+      border: 2px solid #2C2420;
+      border-radius: 6px;
+      padding: 0 0 3rem;
+      position: relative;
+      box-shadow: 6px 6px 0 #C9AD8A, 0 2px 30px rgba(44, 36, 32, 0.08);
+      overflow: hidden;
+    }
+
+    /* envelope header strip */
+    .envelope-header {
+      background: #F5ECD7;
+      border-bottom: 2px dashed #C9AD8A;
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .envelope-header .to-label {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      color: #A07850;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+    }
+
+    .envelope-header .to-label strong {
+      display: block;
+      font-size: 1.3rem;
+      color: #2C2420;
+    }
+
+    .envelope-header .stamp {
+      width: 52px;
+      height: 62px;
+      border: 2px solid #2C2420;
+      border-radius: 3px;
+      background: #FFF0E8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      position: relative;
+      box-shadow: 1px 1px 0 #2C2420;
+      flex-shrink: 0;
+    }
+
+    .envelope-header .stamp::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1.5px solid #C9AD8A;
+      border-radius: 1px;
+    }
+
+    .envelope-header .stamp .stamp-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.38rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #A07850;
+      margin-top: 2px;
+    }
+
+    /* wavy postmark lines */
+    .postmark {
+      position: absolute;
+      right: 80px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0.35;
+    }
+
+    .postmark span {
+      display: block;
+      width: 28px;
+      height: 1.5px;
+      background: #2C2420;
+      border-radius: 2px;
+    }
+
+    .envelope-inner {
+      padding: 2.2rem 2.8rem 1rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* wax seal */
+    .wax-seal {
+      display: block;
+      margin: 1.5rem auto 0;
+      width: 48px;
+      height: 48px;
+      background: var(--dot-orange);
+      border-radius: 50%;
+      border: 3px solid #2C2420;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 2px 2px 0 #2C2420;
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.12s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.26s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.4s;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    /* photo hover jump */
+    .photo-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+    }
+  </style>
 </head>
+
 <body>
 
-<canvas id="c"></canvas>
+  <canvas id="c"></canvas>
 
-<!-- HERO -->
-<div class="hero">
-  <p class="central-perk">☕ Central Perk presents...</p>
+  <!-- HERO -->
+  <div class="hero">
+    <p class="central-perk">☕ Central Perk presents...</p>
 
-  <!-- FRIENDS logo -->
-  <div class="friends-logo">
-    <span class="letter f">F</span><span class="dot fd">.</span>
-    <span class="letter r">R</span><span class="dot rd">.</span>
-    <span class="letter i">I</span><span class="dot id">.</span>
-    <span class="letter e">E</span><span class="dot ed">.</span>
-    <span class="letter n">N</span><span class="dot nd">.</span>
-    <span class="letter ds">D</span><span class="dot dsd">.</span>
-    <span class="letter" style="color:var(--dot-orange)">S</span>
-  </div>
-
-  <p class="tagline">the one where Riri turns 30 🎂</p>
-
-  <div class="quotes-grid" style="opacity:0;animation:fadeUp 1s cubic-bezier(0.16,1,0.3,1) forwards 0.7s">
-    <div class="quote-box q-joey">
-      <p class="quote-who">Rachel</p>
-      <p class="quote-text">"Well, can I keep the presents and still be 29?"</p>
+    <!-- FRIENDS logo -->
+    <div class="friends-logo">
+      <span class="letter f">F</span><span class="dot fd">.</span>
+      <span class="letter r">R</span><span class="dot rd">.</span>
+      <span class="letter i">I</span><span class="dot id">.</span>
+      <span class="letter e">E</span><span class="dot ed">.</span>
+      <span class="letter n">N</span><span class="dot nd">.</span>
+      <span class="letter ds">D</span><span class="dot dsd">.</span>
+      <span class="letter" style="color:var(--dot-orange)">S</span>
     </div>
-    <div class="quote-box q-rachel">
-      <p class="quote-who">Joey</p>
-      <p class="quote-text">"Why, God, why?! We had a deal! Let the others grow old, not me!"</p>
+
+    <p class="tagline">the one where Riri turns 30 🎂</p>
+
+    <div class="quotes-grid" style="opacity:0;animation:fadeUp 1s cubic-bezier(0.16,1,0.3,1) forwards 0.7s">
+      <div class="quote-box q-joey">
+        <p class="quote-who">Rachel</p>
+        <p class="quote-text">"Well, can I keep the presents and still be 29?"</p>
+      </div>
+      <div class="quote-box q-rachel">
+        <p class="quote-who">Joey</p>
+        <p class="quote-text">"Why, God, why?! We had a deal! Let the others grow old, not me!"</p>
+      </div>
+    </div>
+
+    <div class="birthday-row">
+      <p class="birthday-for">Happy 30th birthday</p>
+      <h1 class="birthday-name">Riri</h1>
+    </div>
+
+    <div class="scroll-hint">
+      <span>read your letter</span>
+      <span class="scroll-arrow">↓</span>
     </div>
   </div>
 
-  <div class="birthday-row">
-    <p class="birthday-for">Happy 30th birthday</p>
-    <h1 class="birthday-name">Riri</h1>
-  </div>
+  <!-- MESSAGE -->
+  <!-- ============================================================
+  📸 PHOTOS SECTION
+  Add your images here! Recommended: 3-5 photos of you and Riri.
+  Replace the src="#" with your image file paths e.g. src="photos/riri1.jpg"
+  Put your images in the same folder as this HTML file (or a /photos subfolder)
+  ============================================================ -->
+  <div
+    style="position:relative;z-index:2;background:#FFF0E8;border-top:2px solid var(--dark);padding:2.5rem 2.5rem 1rem;">
+    <p
+      style="font-size:0.62rem;font-weight:700;letter-spacing:0.4em;text-transform:uppercase;color:#6B4F8E;margin-bottom:1.2rem;font-family:'Syne',sans-serif;">
+      The memories 📸</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
 
-  <div class="scroll-hint">
-    <span>read your letter</span>
-    <span class="scroll-arrow">↓</span>
-  </div>
-</div>
+      <!-- IMAGE 1 — replace src="#" with your photo path -->
+      <div class="photo-card"
+        style="border:2px solid #2C2420;border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 #E8824A;aspect-ratio:1/1;">
+        <img src="images/picture1.jpg" alt="Photo 1" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <!-- 💬 Optional caption: uncomment below and edit -->
+        <!-- <p style="font-family:'Caveat',cursive;font-size:0.9rem;text-align:center;padding:0.4rem;color:#2C2420;">caption here</p> -->
+      </div>
 
-<!-- MESSAGE -->
-<div style="position:relative;z-index:2;background:white;border-top:2px solid var(--dark);">
-  <div class="message-section">
-    <p class="section-tag reveal">05 · 05 · 2026</p>
-    <h2 class="section-title reveal reveal-delay-1">okay but for real though... 🥹</h2>
+      <!-- IMAGE 2 — replace src="#" with your photo path -->
+      <div class="photo-card"
+        style="border:2px solid #2C2420;border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 #6B4F8E;aspect-ratio:1/1;">
+        <img src="images/picture2.jpg" alt="Photo 2" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
 
-    <div class="message-body reveal reveal-delay-2">
-      Thirty looks like you — <em>radiant, rare, and entirely yourself.</em>
-      You've spent three decades collecting the best things life has to offer:
-      laughter that fills a room, a grace that makes everyone feel seen,
-      and a spirit that turns ordinary moments into something worth remembering.<br /><br />
+      <!-- IMAGE 3 — replace src="#" with your photo path -->
+      <div class="photo-card"
+        style="border:2px solid #2C2420;border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 #4A8B8C;aspect-ratio:1/1;">
+        <img src="images/picture3.jpg" alt="Photo 3" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
 
-      This is gonna get very personal and cutesy which I usually don't do so get ready —<br /><br />
 
-      30 years ago today, the world was blessed with the most caring, loving person in the world and the best big sister. As much as we argue and annoy each other, as much as I cherish every moment and every second I share a room with you because I don't know when this beautiful ne3ma can go away🥹<br /><br />
 
-      No words can explain how lucky I am to have such an amazing role model to look up to.
-      Watching you go through all these years and seeing how far you have come
-      <em>truly makes me tear up.</em><br /><br />
-
-      Thank you so much for spoiling me, guiding me, and never leaving
-      <span class="accent">fi khatry 7aga.</span>
-      I have so much love for you and I hope this new chapter is filled with
-      so much blessings, more success and happiness.<br /><br />
-
-      <em>30 ain't ready for you beeeksssss.</em>
     </div>
+  </div>
+  <!-- ============================================================ -->
+
+  <div style="position:relative;z-index:2;background:#FFF0E8;border-top:2px solid var(--dark);">
+    <div class="message-section">
+      <p class="section-tag reveal">05 · 05 · 2026</p>
+      <h2 class="section-title reveal reveal-delay-1">okay but for real though... 🥹</h2>
+
+      <div class="envelope-wrap reveal reveal-delay-2">
+        <div class="envelope">
+          <div class="envelope-header">
+            <div class="to-label">
+              To,<strong>Riri 💌</strong>
+              with love · 05.05.2026
+            </div>
+            <div class="postmark">
+              <span></span><span style="width:20px"></span><span style="width:24px"></span>
+            </div>
+            <div class="stamp">🎂<span class="stamp-label">30th</span></div>
+          </div>
+          <div class="envelope-inner">
+            <div class="message-body">
+              Thirty looks like you — <em>radiant, rare, and entirely yourself.</em>
+              You've spent three decades collecting the best things life has to offer:
+              laughter that fills a room, a grace that makes everyone feel seen,
+              and a spirit that turns ordinary moments into something worth remembering.<br /><br />
+
+              This is gonna get very personal and cutesy which I usually don't do so get ready —<br /><br />
+
+              30 years ago today, the world was blessed with the most caring, loving person in the world and the best
+              big sister. As much as we argue and annoy each other, as much as I cherish every moment and every second I
+              share a room with you because I don't know when this beautiful ne3ma can go away🥹<br /><br />
+
+              No words can explain how lucky I am to have such an amazing role model to look up to.
+              Watching you go through all these years and seeing how far you have come
+              <em>truly makes me tear up.</em><br /><br />
+
+              Thank you so much for spoiling me, guiding me, and never leaving
+              <span class="accent">fi khatry 7aga.</span>
+              I have so much love for you and I hope this new chapter is filled with
+              so much blessings, more success and happiness.<br /><br />
+
+              <em>30 ain't ready for you beeeksssss.</em>
+            </div>
+
+          </div><!-- end message-body -->
+        </div><!-- end envelope-inner -->
+        <div class="wax-seal">♡</div>
+      </div><!-- end envelope -->
+    </div><!-- end envelope-wrap -->
 
     <div class="color-rule reveal reveal-delay-3">
       <span class="c1"></span><span class="c2"></span><span class="c3"></span>
       <span class="c4"></span><span class="c5"></span><span class="c6"></span>
     </div>
   </div>
-</div>
+  </div>
 
-<div class="footer reveal">
-  <span class="signature">With so much love, Your baby sister ♡</span>
-  <span class="heart">🫶</span>
-</div>
+  <div class="footer reveal">
+    <span class="signature">With so much love, Your baby sister ♡</span>
+  </div>
 
-<script>
-// scroll reveal
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  <script>
+    // scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// confetti-like dots floating up
-(function () {
-  const canvas = document.getElementById('c');
-  const ctx = canvas.getContext('2d');
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
+    // confetti-like dots floating up
+    (function () {
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d');
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
 
-  const COLORS = ['#E8824A','#6B4F8E','#4A8B8C','#F2C94C','#4A7BA8','#5A8A5A'];
+      const COLORS = ['#E8824A', '#6B4F8E', '#4A8B8C', '#F2C94C', '#4A7BA8', '#5A8A5A'];
 
-  class Petal {
-    constructor() { this.reset(true); }
-    reset(init) {
-      this.x = Math.random() * canvas.width;
-      this.y = init ? Math.random() * canvas.height : -20;
-      this.w = Math.random() * 8 + 4;
-      this.h = this.w * (Math.random() * 0.5 + 1.2);
-      this.speedY = Math.random() * 0.85 + 0.35;
-      this.speedX = (Math.random() - 0.5) * 0.5;
-      this.angle = Math.random() * Math.PI * 2;
-      this.spin = (Math.random() - 0.5) * 0.025;
-      this.sway = Math.random() * Math.PI * 2;
-      this.swaySpeed = Math.random() * 0.018 + 0.006;
-      this.opacity = Math.random() * 0.45 + 0.15;
-      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-    }
-    update() {
-      this.sway += this.swaySpeed;
-      this.x += this.speedX + Math.sin(this.sway) * 0.5;
-      this.y += this.speedY;
-      this.angle += this.spin;
-      if (this.y > canvas.height + 20) this.reset(false);
-    }
-    draw() {
-      ctx.save();
-      ctx.globalAlpha = this.opacity;
-      ctx.translate(this.x, this.y);
-      ctx.rotate(this.angle);
-      ctx.fillStyle = this.color;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, this.w / 2, this.h / 2, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-  }
+      class Petal {
+        constructor() { this.reset(true); }
+        reset(init) {
+          this.x = Math.random() * canvas.width;
+          this.y = init ? Math.random() * canvas.height : -20;
+          this.w = Math.random() * 8 + 4;
+          this.h = this.w * (Math.random() * 0.5 + 1.2);
+          this.speedY = Math.random() * 0.85 + 0.35;
+          this.speedX = (Math.random() - 0.5) * 0.5;
+          this.angle = Math.random() * Math.PI * 2;
+          this.spin = (Math.random() - 0.5) * 0.025;
+          this.sway = Math.random() * Math.PI * 2;
+          this.swaySpeed = Math.random() * 0.018 + 0.006;
+          this.opacity = Math.random() * 0.45 + 0.15;
+          this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        }
+        update() {
+          this.sway += this.swaySpeed;
+          this.x += this.speedX + Math.sin(this.sway) * 0.5;
+          this.y += this.speedY;
+          this.angle += this.spin;
+          if (this.y > canvas.height + 20) this.reset(false);
+        }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.angle);
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.w / 2, this.h / 2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
 
-  const petals = Array.from({ length: 50 }, () => new Petal());
-  function loop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    petals.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(loop);
-  }
-  loop();
-})();
-</script>
+      const petals = Array.from({ length: 50 }, () => new Petal());
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        petals.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
 </body>
+
 </html>
